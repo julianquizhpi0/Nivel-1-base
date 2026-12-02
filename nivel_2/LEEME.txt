@@ -1,0 +1,1 @@
+Solo escena de transición con datos del nivel 1. Los personajes de Lucifer y los diablillos ya tienen sprites y escenas reutilizables en nivel_1. No hay misiones del nivel 2 aún.

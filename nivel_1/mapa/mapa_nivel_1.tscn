@@ -1,0 +1,787 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/iglesia.png" id="t1"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/atrio.png" id="t2"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/arbol.png" id="t3"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/madera.png" id="t4"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/piedras.png" id="t5"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/cuerda.png" id="t6"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/puesto.png" id="t7"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/mesa.png" id="t8"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/roca.png" id="t9"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/personajes/florista_quieto.png" id="t10"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/personajes/cantuna.png" id="t11"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/bloque.png" id="t12"]
+[ext_resource type="Texture2D" path="res://nivel_1/mapa/suelo.png" id="t13"]
+[ext_resource type="Script" path="res://nivel_1/scripts/cantuna.gd" id="player"]
+
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/flor.png" id="nuevo_flor"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/tronco.png" id="nuevo_tronco"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/muneco.png" id="nuevo_muneco"]
+[ext_resource type="Texture2D" path="res://nivel_1/assets/objetos/cofre.png" id="nuevo_cofre"]
+
+[ext_resource type="Texture2D" path="res://nivel_1/assets/personajes/lucifer_quieto.png" id="sombra_lucifer"]
+
+[sub_resource type="RectangleShape2D" id="shape_tronco"]
+size = Vector2(76, 24)
+
+[sub_resource type="CircleShape2D" id="player_shape"]
+radius = 9.0
+
+[sub_resource type="RectangleShape2D" id="shape_Iglesia"]
+size = Vector2(264, 144)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol1"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol2"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol3"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol4"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol5"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol6"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol7"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol8"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Arbol9"]
+size = Vector2(25, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_Puesto"]
+size = Vector2(112, 65)
+
+[sub_resource type="RectangleShape2D" id="shape_Mesa"]
+size = Vector2(95, 45)
+
+[sub_resource type="RectangleShape2D" id="shape_RocaGrande"]
+size = Vector2(65, 40)
+
+[sub_resource type="StyleBoxFlat" id="barra_fondo"]
+bg_color = Color(0.15, 0.12, 0.10, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.80, 0.64, 0.40, 1)
+
+[sub_resource type="StyleBoxFlat" id="barra_obra"]
+bg_color = Color(0.43, 0.66, 0.55, 1)
+
+[node name="Mapa" type="Node2D"]
+texture_filter = 1
+
+
+[node name="Suelo" type="Sprite2D" parent="."]
+centered = false
+scale = Vector2(2, 2)
+texture = ExtResource("t13")
+z_index = -2
+
+[node name="Iglesia" type="Node2D" parent="."]
+position = Vector2(1120, 160)
+
+[node name="Sprite2D" type="Sprite2D" parent="Iglesia"]
+scale = Vector2(2, 2)
+texture = ExtResource("t1")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Iglesia"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Iglesia/Obstaculo"]
+shape = SubResource("shape_Iglesia")
+
+[node name="Atrio" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(1120, 335)
+metadata/tipo = "atrio"
+metadata/nombre = "Colocar piedra en el atrio"
+metadata/cantidad = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Atrio"]
+scale = Vector2(2, 2)
+texture = ExtResource("t2")
+
+[node name="Rotulo" type="Label" parent="Atrio"]
+offset_left = -55.0
+offset_top = 36.0
+offset_right = 55.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.20, 0.15, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "ATRIO"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Arbol1" type="Node2D" parent="."]
+position = Vector2(110, 95)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol1"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol1"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol1/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol2" type="Node2D" parent="."]
+position = Vector2(250, 105)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol2"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol2"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol2/Obstaculo"]
+shape = SubResource("shape_Arbol2")
+
+[node name="Arbol3" type="Node2D" parent="."]
+position = Vector2(415, 125)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol3"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol3"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol3/Obstaculo"]
+shape = SubResource("shape_Arbol3")
+
+[node name="Arbol4" type="Node2D" parent="."]
+position = Vector2(95, 325)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol4"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol4"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol4/Obstaculo"]
+shape = SubResource("shape_Arbol4")
+
+[node name="Arbol5" type="Node2D" parent="."]
+position = Vector2(465, 345)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol5"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol5"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol5/Obstaculo"]
+shape = SubResource("shape_Arbol5")
+
+[node name="Arbol6" type="Node2D" parent="."]
+position = Vector2(1350, 625)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol6"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol6"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol6/Obstaculo"]
+shape = SubResource("shape_Arbol6")
+
+[node name="Arbol7" type="Node2D" parent="."]
+position = Vector2(1350, 845)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol7"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol7"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol7/Obstaculo"]
+shape = SubResource("shape_Arbol7")
+
+[node name="Arbol8" type="Node2D" parent="."]
+position = Vector2(680, 850)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol8"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol8"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol8/Obstaculo"]
+shape = SubResource("shape_Arbol8")
+
+[node name="Arbol9" type="Node2D" parent="."]
+position = Vector2(100, 875)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol9"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol9"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol9/Obstaculo"]
+shape = SubResource("shape_Arbol9")
+
+[node name="Madera1" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(160, 160)
+metadata/tipo = "madera"
+metadata/nombre = "Recoger madera (2)"
+metadata/cantidad = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Madera1"]
+scale = Vector2(2, 2)
+texture = ExtResource("t4")
+
+[node name="Madera2" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(330, 105)
+metadata/tipo = "madera"
+metadata/nombre = "Recoger madera (2)"
+metadata/cantidad = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Madera2"]
+scale = Vector2(2, 2)
+texture = ExtResource("t4")
+
+[node name="Madera3" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(145, 350)
+metadata/tipo = "madera"
+metadata/nombre = "Recoger madera (2)"
+metadata/cantidad = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Madera3"]
+scale = Vector2(2, 2)
+texture = ExtResource("t4")
+
+[node name="Piedra1" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(420, 250)
+metadata/tipo = "piedra"
+metadata/nombre = "Recoger piedras (2)"
+metadata/cantidad = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Piedra1"]
+scale = Vector2(2, 2)
+texture = ExtResource("t5")
+
+[node name="Piedra2" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(700, 145)
+metadata/tipo = "piedra"
+metadata/nombre = "Recoger piedras (2)"
+metadata/cantidad = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Piedra2"]
+scale = Vector2(2, 2)
+texture = ExtResource("t5")
+
+[node name="Piedra3" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(315, 365)
+metadata/tipo = "piedra"
+metadata/nombre = "Recoger piedras (2)"
+metadata/cantidad = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Piedra3"]
+scale = Vector2(2, 2)
+texture = ExtResource("t5")
+
+
+[node name="Puesto" type="Node2D" parent="."]
+position = Vector2(220, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="Puesto"]
+scale = Vector2(2, 2)
+texture = ExtResource("t7")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Puesto"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puesto/Obstaculo"]
+shape = SubResource("shape_Puesto")
+
+[node name="Mesa" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(400, 675)
+metadata/tipo = "mesa"
+metadata/nombre = "Abrir mesa de fabricación"
+metadata/cantidad = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Mesa"]
+scale = Vector2(2, 2)
+texture = ExtResource("t8")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Mesa"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mesa/Obstaculo"]
+shape = SubResource("shape_Mesa")
+
+[node name="Rotulo" type="Label" parent="Mesa"]
+offset_left = -55.0
+offset_top = 36.0
+offset_right = 55.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.20, 0.15, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "TALLER"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="RocaGrande" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(1080, 675)
+metadata/tipo = "roca"
+metadata/nombre = "Picar roca grande"
+metadata/cantidad = 0
+metadata/meta_golpes = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="RocaGrande"]
+scale = Vector2(2, 2)
+texture = ExtResource("t9")
+
+[node name="Obstaculo" type="StaticBody2D" parent="RocaGrande"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RocaGrande/Obstaculo"]
+shape = SubResource("shape_RocaGrande")
+
+[node name="Rotulo" type="Label" parent="RocaGrande"]
+offset_left = -55.0
+offset_top = 36.0
+offset_right = 55.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.20, 0.15, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "CANTERA"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Resistencia" type="ProgressBar" parent="RocaGrande"]
+offset_left = -35.0
+offset_top = -44.0
+offset_right = 35.0
+offset_bottom = -34.0
+show_percentage = false
+mouse_filter = 2
+value = 100.0
+
+[node name="RocaGrande2" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(1250, 730)
+metadata/tipo = "roca"
+metadata/nombre = "Picar roca grande"
+metadata/cantidad = 0
+metadata/meta_golpes = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="RocaGrande2"]
+scale = Vector2(2, 2)
+texture = ExtResource("t9")
+
+[node name="Obstaculo" type="StaticBody2D" parent="RocaGrande2"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RocaGrande2/Obstaculo"]
+shape = SubResource("shape_RocaGrande")
+
+[node name="Rotulo" type="Label" parent="RocaGrande2"]
+offset_left = -55.0
+offset_top = 36.0
+offset_right = 55.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.20, 0.15, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "CANTERA"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Resistencia" type="ProgressBar" parent="RocaGrande2"]
+offset_left = -35.0
+offset_top = -44.0
+offset_right = 35.0
+offset_bottom = -34.0
+show_percentage = false
+mouse_filter = 2
+value = 100.0
+
+[node name="RocaGrande3" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(940, 765)
+metadata/tipo = "roca"
+metadata/nombre = "Picar roca grande"
+metadata/cantidad = 0
+metadata/meta_golpes = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="RocaGrande3"]
+scale = Vector2(2, 2)
+texture = ExtResource("t9")
+
+[node name="Obstaculo" type="StaticBody2D" parent="RocaGrande3"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RocaGrande3/Obstaculo"]
+shape = SubResource("shape_RocaGrande")
+
+[node name="Rotulo" type="Label" parent="RocaGrande3"]
+offset_left = -55.0
+offset_top = 36.0
+offset_right = 55.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.20, 0.15, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "CANTERA"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Resistencia" type="ProgressBar" parent="RocaGrande3"]
+offset_left = -35.0
+offset_top = -44.0
+offset_right = 35.0
+offset_bottom = -34.0
+show_percentage = false
+mouse_filter = 2
+value = 100.0
+
+[node name="Rosa" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(280, 835)
+metadata/tipo = "florista"
+metadata/nombre = "Hablar con Doña Rosa"
+metadata/cantidad = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Rosa"]
+scale = Vector2(2, 2)
+texture = ExtResource("t10")
+
+[node name="Rotulo" type="Label" parent="Rosa"]
+offset_left = -55.0
+offset_top = 36.0
+offset_right = 55.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.20, 0.15, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 14
+text = "DOÑA ROSA"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="BloqueColocado" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1120, 335)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("t12")
+
+
+[node name="Flor1" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(105, 480)
+metadata/tipo = "flor"
+metadata/nombre = "Recoger flor"
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Flor1"]
+texture = ExtResource("nuevo_flor")
+scale = Vector2(2, 2)
+
+[node name="Flor2" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(690, 780)
+metadata/tipo = "flor"
+metadata/nombre = "Recoger flor"
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Flor2"]
+texture = ExtResource("nuevo_flor")
+scale = Vector2(2, 2)
+
+[node name="Flor3" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(1320, 305)
+metadata/tipo = "flor"
+metadata/nombre = "Recoger flor"
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Flor3"]
+texture = ExtResource("nuevo_flor")
+scale = Vector2(2, 2)
+
+[node name="Tronco" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(850, 535)
+metadata/tipo = "tronco"
+metadata/nombre = "Cortar tronco"
+
+[node name="Sprite2D" type="Sprite2D" parent="Tronco"]
+texture = ExtResource("nuevo_tronco")
+scale = Vector2(2, 2)
+
+[node name="Obstaculo" type="StaticBody2D" parent="Tronco"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tronco/Obstaculo"]
+shape = SubResource("shape_tronco")
+
+[node name="Resistencia" type="ProgressBar" parent="Tronco"]
+offset_left = -31.0
+offset_top = -45.0
+offset_right = 31.0
+offset_bottom = -35.0
+show_percentage = false
+mouse_filter = 2
+value = 100.0
+
+[node name="Muneco" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(500, 680)
+metadata/tipo = "muneco"
+metadata/nombre = "Practicar espada"
+
+[node name="Sprite2D" type="Sprite2D" parent="Muneco"]
+texture = ExtResource("nuevo_muneco")
+scale = Vector2(2, 2)
+
+[node name="Resistencia" type="ProgressBar" parent="Muneco"]
+offset_left = -31.0
+offset_top = -45.0
+offset_right = 31.0
+offset_bottom = -35.0
+show_percentage = false
+mouse_filter = 2
+value = 100.0
+
+[node name="Cofre1" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(75, 390)
+metadata/tipo = "cofre"
+metadata/nombre = "Abrir cofre"
+
+[node name="Sprite2D" type="Sprite2D" parent="Cofre1"]
+texture = ExtResource("nuevo_cofre")
+scale = Vector2(2, 2)
+
+[node name="Cofre2" type="Node2D" parent="." groups=["interactuable"]]
+position = Vector2(1320, 900)
+metadata/tipo = "cofre"
+metadata/nombre = "Abrir cofre"
+
+[node name="Sprite2D" type="Sprite2D" parent="Cofre2"]
+texture = ExtResource("nuevo_cofre")
+scale = Vector2(2, 2)
+
+[node name="Sombra" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1340, 520)
+scale = Vector2(2, 2)
+modulate = Color(0.13, 0.10, 0.17, 0.82)
+texture = ExtResource("sombra_lucifer")
+
+[node name="Cantuna" type="CharacterBody2D" parent="."]
+position = Vector2(625, 540)
+motion_mode = 1
+z_index = 3
+script = ExtResource("player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cantuna"]
+position = Vector2(0, -17)
+scale = Vector2(2, 2)
+texture = ExtResource("t11")
+hframes = 3
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cantuna"]
+shape = SubResource("player_shape")
+
+[node name="Carga" type="Sprite2D" parent="Cantuna"]
+visible = false
+position = Vector2(0, -56)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("t12")
+
+
+[node name="BloqueColocado2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1080, 335)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("t12")
+
+[node name="BloqueColocado3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1160, 335)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("t12")
+
+[node name="Construccion" type="ProgressBar" parent="Atrio"]
+offset_left = -94.0
+offset_top = -78.0
+offset_right = 94.0
+offset_bottom = -58.0
+mouse_filter = 2
+show_percentage = true
+theme_override_font_sizes/font_size = 13
+theme_override_styles/background = SubResource("barra_fondo")
+theme_override_styles/fill = SubResource("barra_obra")
+z_index = 4
+
+[node name="ProgresoTexto" type="Label" parent="Atrio"]
+offset_left = -100.0
+offset_top = -99.0
+offset_right = 100.0
+offset_bottom = -78.0
+mouse_filter = 2
+horizontal_alignment = 1
+text = "Obra del atrio"
+theme_override_colors/font_color = Color(1, 0.91, 0.70, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.10, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+z_index = 4
+
+[node name="Camara" type="Camera2D" parent="Cantuna"]
+position = Vector2(144, 0)
+limit_left = 0
+limit_top = 0
+limit_right = 1728
+limit_bottom = 960
+position_smoothing_enabled = false
+
+[node name="Arbol10" type="Node2D" parent="."]
+position = Vector2(80, 175)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol10"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol10"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol10/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol11" type="Node2D" parent="."]
+position = Vector2(520, 80)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol11"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol11"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol11/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol12" type="Node2D" parent="."]
+position = Vector2(590, 220)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol12"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol12"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol12/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol13" type="Node2D" parent="."]
+position = Vector2(80, 660)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol13"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol13"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol13/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol14" type="Node2D" parent="."]
+position = Vector2(760, 900)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol14"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol14"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol14/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol15" type="Node2D" parent="."]
+position = Vector2(1370, 110)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol15"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol15"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol15/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol16" type="Node2D" parent="."]
+position = Vector2(1350, 380)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol16"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol16"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol16/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol17" type="Node2D" parent="."]
+position = Vector2(850, 855)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol17"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol17"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol17/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol18" type="Node2D" parent="."]
+position = Vector2(550, 920)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol18"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol18"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol18/Obstaculo"]
+shape = SubResource("shape_Arbol1")
+
+[node name="Arbol19" type="Node2D" parent="."]
+position = Vector2(790, 95)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arbol19"]
+scale = Vector2(2, 2)
+texture = ExtResource("t3")
+
+[node name="Obstaculo" type="StaticBody2D" parent="Arbol19"]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arbol19/Obstaculo"]
+shape = SubResource("shape_Arbol1")

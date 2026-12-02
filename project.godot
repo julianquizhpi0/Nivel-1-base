@@ -1,0 +1,22 @@
+config_version=5
+
+[application]
+config/name="Cantuña — El pacto de medianoche"
+run/main_scene="res://nivel_1/escenas/nivel_1.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+Progreso="*res://progreso.gd"
+
+[display]
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/size/window_width_override=1152
+window/size/window_height_override=648
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

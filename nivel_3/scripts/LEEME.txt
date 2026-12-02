@@ -1,0 +1,1 @@
+Reservado para scripts del nivel 3. Todavía no implementado.
